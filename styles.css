@@ -81,3 +81,93 @@
 .experience-role-title{color:#ffffff;font-weight:700;font-size:1.22rem;line-height:1.5;margin-bottom:0.75rem;}
 .experience-bullet-list{list-style-type:disc;list-style-position:outside;margin-left:1.25rem;display:flex;flex-direction:column;gap:0.65rem;color:rgba(255,255,255,0.72);font-size:1rem;line-height:1.75;}
 .experience-bullet-list li::marker{color:rgba(255,255,255,0.45);}
+
+/* The Projects motion */
+#projects {
+  --project-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#projects .reveal {
+  transform: translateY(18px);
+  transition-property: transform, opacity;
+  transition-duration: 680ms, 520ms;
+  transition-timing-function: var(--project-ease);
+}
+
+#projects .reveal.active {
+  transform: none;
+}
+
+#projects .delay-200 {
+  transition-delay: 75ms;
+}
+
+#projects .delay-300 {
+  transition-delay: 130ms;
+}
+
+#projects .coverflow-card {
+  translate: 0 0;
+  /* The carousel writes transform, opacity, and box-shadow inline. */
+  box-shadow: none !important;
+  transition: translate 380ms var(--project-ease),
+    border-color 320ms var(--project-ease),
+    box-shadow 380ms var(--project-ease);
+}
+
+#projects .coverflow-card img {
+  transition: transform 620ms var(--project-ease);
+}
+
+#projects .coverflow-card img + div {
+  transition: opacity 380ms var(--project-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #projects .coverflow-card:hover {
+    translate: 0 -4px;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7) !important;
+  }
+
+  #projects .coverflow-card:hover img {
+    transform: scale(1.035);
+  }
+
+  #projects .coverflow-card:hover img + div {
+    opacity: 0.96;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #projects .coverflow-card:hover {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #projects .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  #projects .reveal,
+  #projects .coverflow-card,
+  #projects .coverflow-card img,
+  #projects .coverflow-card img + div,
+  #projects .coverflow-dot {
+    transition: none;
+  }
+
+  #projects .coverflow-card:hover {
+    translate: none;
+  }
+
+  #projects .coverflow-card:hover img {
+    transform: none;
+  }
+
+  #projects .bg-subtle-glow {
+    animation: none;
+  }
+}
